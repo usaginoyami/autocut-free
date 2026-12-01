@@ -21,8 +21,7 @@ if not defined PY (
   echo [AVISO] Nao consegui instalar o Python 3.12. Instale manualmente em python.org e rode este instalador de novo.
 ) else (
   echo Instalando Whisper ^(faster-whisper^)...
-  %PY% -m pip install --upgrade pip
-  %PY% -m pip install faster-whisper
+  %PY% -m pip install "faster-whisper==1.2.1"
   nvidia-smi >nul 2>&1 && (
     echo Placa NVIDIA detectada: instalando bibliotecas CUDA para acelerar as legendas...
     %PY% -m pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"
